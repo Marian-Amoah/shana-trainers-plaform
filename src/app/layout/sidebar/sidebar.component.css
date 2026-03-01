@@ -1,0 +1,26 @@
+/* Sidebar Active State Customization */
+.nav-pills .nav-link {
+    transition: all 0.2s ease;
+    color: #ffffff !important; /* Muted slate color */
+  }
+  
+  .nav-pills .nav-link.active {
+    background-color: rgba(9, 22, 48, 0.15) !important; /* Soft blue glow */
+    color: #e47926 !important; /* Bright blue text */
+    border-left: 4px solid #e47926 !important; /* Accent line */
+    border-radius: 0 6px 6px 0 !important;
+  }
+  
+  .nav-link:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white !important;
+  }
+  
+  /* Scrollbar styling for the main content area */
+  main::-webkit-scrollbar {
+    width: 6px;
+  }
+  main::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+  }

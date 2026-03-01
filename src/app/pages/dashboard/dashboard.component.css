@@ -1,0 +1,36 @@
+/* Matching the Peach Icon Badge */
+.badge-peach {
+    background-color: #fff1e6; /* Soft peach/cream */
+    width: 56px;
+    height: 56px;
+    border-radius: 16px; /* Squircle shape */
+  }
+  
+  /* Custom shadow to match the EduPulse aesthetic */
+  .card.shadow-sm {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* Star colors */
+  .text-success {
+    color: #4ade80 !important; /* Bright emerald green from screenshot */
+  }
+
+  .smaller {
+    font-size: 0.8rem;
+  }
+  
+  .card {
+    transition: all 0.3s ease;
+  }
+  
+  /* Fix for ApexCharts labels */
+  .apexcharts-xaxis-label {
+    fill: #94a3b8;
+    font-weight: 500;
+  }

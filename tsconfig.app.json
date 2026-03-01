@@ -3,7 +3,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
-    "types": []
+    "skipLibCheck": true,
+    "types": [], 
+    "lib": ["dom", "es2022"]
   },
   "files": [
     "src/main.ts",

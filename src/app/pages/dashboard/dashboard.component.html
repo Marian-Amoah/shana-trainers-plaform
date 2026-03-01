@@ -1,0 +1,173 @@
+<div class="container-fluid pt-4">
+    <h2 class="fw-bold mb-4">Welcome back, Sarah 👋
+        <p class="text-small text-muted fs-6 fw-light">Here's what's happening with your courses today.</p>
+    </h2>
+    <div class="row g-4"> 
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-secondary fw-medium mb-1" style="font-size: 1.1rem;">Total Students</p>
+                <h2 class="display-6 fw-bold text-dark mb-3">1,284</h2>
+                
+                <div class="d-flex gap-1 text-success">
+                    +12% from last month
+                </div>
+              </div>
+          
+              <div class="badge-peach d-flex align-items-center justify-content-center">
+                <i class="bi bi-people-fill text-warning fs-4"></i>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-secondary fw-medium mb-1" style="font-size: 1.1rem;">Active Modules</p>
+                <h2 class="display-6 fw-bold text-dark mb-3">8</h2>
+                
+                <div class="d-flex gap-1 text-success">
+                    2 drafts pending
+                </div>
+              </div>
+          
+              <div class="badge-peach d-flex align-items-center justify-content-center">
+                <i class="bi bi-book-half text-warning fs-4"></i>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-secondary fw-medium mb-1" style="font-size: 1.1rem;">Completion Rate</p>
+                <h2 class="display-6 fw-bold text-dark mb-3">76%</h2>
+                
+                <div class="d-flex gap-1 text-success">
+                    +4% from last month
+                </div>
+              </div>
+          
+              <div class="badge-peach d-flex align-items-center justify-content-center">
+                <i class="bi bi-bar-chart-line-fill text-warning fs-4"></i>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-secondary fw-medium mb-1" style="font-size: 1.1rem;">Submissions</p>
+                <h2 class="display-6 fw-bold text-dark mb-3">10</h2>
+                
+                <div class="d-flex gap-1 text-success">
+                Submitted assignments from students
+                </div>
+              </div>
+          
+              <div class="badge-peach d-flex align-items-center justify-content-center">
+                <i class="bi bi-award text-warning fs-4"></i>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+  </div>
+
+  <div class="container-fluid pt-4 bg-light">
+    <div class="row g-4">
+      
+      <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <h5 class="fw-bold mb-4 text-dark">Enrollment & Completions</h5>
+          <div id="chart">
+            <apx-chart
+              [series]="chartOptions.series"
+              [chart]="chartOptions.chart"
+              [xaxis]="chartOptions.xaxis"
+              [stroke]="chartOptions.stroke"
+              [colors]="chartOptions.colors"
+              [fill]="chartOptions.fill"
+              [dataLabels]="chartOptions.dataLabels"
+              [grid]="chartOptions.grid">
+            </apx-chart>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-12 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <h5 class="fw-bold mb-4 text-dark">Course Performance</h5>
+          
+          <div *ngFor="let course of courses" class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark small">{{course.name}}</span>
+              <span class="text-secondary smaller">{{course.students}} students <span class="text-warning">★ {{course.rating}}</span></span>
+            </div>
+            <div class="progress rounded-pill" style="height: 8px; background-color: #f1f5f9;">
+              <div class="progress-bar" role="progressbar" 
+                   [style.width.%]="course.progress" 
+                   style="background-color: #0f172a;"></div>
+            </div>
+            <div class="text-end mt-1">
+              <span class="text-secondary smaller" style="font-size: 0.7rem;">{{course.progress}}%</span>
+            </div>
+          </div>
+  
+        </div>
+      </div>
+  
+    </div>
+  </div>
+
+
+  <div class="container-fluid pt-4 bg-light">
+  <div class="row g-4 mb-5">
+    <div class="col-12 col-lg-7">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+        <h5 class="fw-bold mb-4">Most Active Students</h5>
+        
+        <div class="student-list">
+          <div *ngFor="let student of recentStudents" class="d-flex align-items-center justify-content-between mb-4 last-child-mb-0">
+            <div class="d-flex align-items-center">
+              <div class="avatar-circle me-3 d-flex align-items-center justify-content-center fw-bold text-primary">
+                {{student.initials}}
+              </div>
+              <div>
+                <div class="fw-bold text-dark">{{student.name}}</div>
+                <div class="text-secondary small">{{student.course}}</div>
+              </div>
+            </div>
+            <span class="badge rounded-pill px-3 py-2 fw-bold" 
+                  [style.background-color]="getBadgeColor(student.progress)"
+                  [style.color]="getProgressTextColor(student.progress)">
+              {{student.progress}}%
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="col-12 col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+        <h5 class="fw-bold mb-4">Upcoming Sessions</h5>
+        
+        <div class="session-list">
+          <div *ngFor="let session of sessions" class="session-item border rounded-4 p-3 mb-3">
+            <h6 class="fw-bold mb-2">{{session.title}}</h6>
+            <div class="d-flex flex-wrap gap-3 text-secondary smaller">
+              <span><i class="bi bi-calendar3 me-1"></i> {{session.date}}</span>
+              <span><i class="bi bi-clock me-1"></i> {{session.time}}</span>
+              <span><i class="bi bi-people me-1"></i> {{session.attendees}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+

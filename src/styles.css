@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+/* Sidebar Active State Customization */
+.nav-pills .nav-link {
+    transition: all 0.2s ease;
+    color: #94a3b8 !important; /* Muted slate color */
+  }
+  
+  .nav-pills .nav-link.active {
+    background-color: rgba(37, 99, 235, 0.15) !important; /* Soft blue glow */
+    color: #60a5fa !important; /* Bright blue text */
+    border-left: 4px solid #3b82f6 !important; /* Accent line */
+    border-radius: 0 6px 6px 0 !important;
+  }
+  
+  .nav-link:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white !important;
+  }
+  
+  /* Scrollbar styling for the main content area */
+  main::-webkit-scrollbar {
+    width: 6px;
+  }
+  main::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+  }
+  
