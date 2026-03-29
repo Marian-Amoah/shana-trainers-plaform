@@ -1,0 +1,6 @@
+<div class="d-flex w-100 vh-100 overflow-hidden bg-light">
+  <app-sidebar *ngIf="showSidebar()"></app-sidebar>
+  <main class="flex-grow-1 overflow-auto">
+    <router-outlet></router-outlet>
+  </main>
+</div>
