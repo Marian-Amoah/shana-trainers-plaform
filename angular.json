@@ -102,8 +102,11 @@
         }
       }
     }
+<<<<<<< HEAD
   },
   "cli": {
     "analytics": false
+=======
+>>>>>>> 8c6fe533b6a8459fd10373edeaf48ae463d44b1c
   }
 }
